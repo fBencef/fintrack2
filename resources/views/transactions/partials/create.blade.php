@@ -57,7 +57,7 @@
                 <select name="category_id" id="modal_category_select" required
                     class="w-full rounded-sm border-gray-300 focus:border-green-600 focus:ring-2 focus:ring-green-600 outline-none shadow-sm text-sm p-1">
                     <option value="">-- Válassz --</option>
-                    @foreach($categories as $cat)
+                    @foreach($categories->where('category_is_active',1) as $cat)
                         <option value="{{ $cat->category_id }}">{{ $cat->category_name }}</option>
                     @endforeach
                 </select>

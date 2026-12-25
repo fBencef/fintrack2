@@ -80,7 +80,7 @@
             <select name="category_id" id="modal_category_select" required
                 class="w-full rounded-sm border-gray-300 focus:border-green-600 focus:ring-2 focus:ring-green-600 outline-none shadow-sm text-sm p-1">
                 <option value="">-- Válassz --</option>
-                @foreach($categories as $cat)
+                @foreach($categories->where('category_is_active',1) as $cat)
                     <option value="{{ $cat->category_id }}"
                         {{ $transaction->category_id == $cat->category_id ? 'selected' : '' }}>
                         {{ $cat->category_name }}
@@ -94,7 +94,7 @@
             <select name="subcategory_id" id="modal_subcategory_select"
                 class="w-full rounded-sm border-gray-300 focus:border-green-600 focus:ring-2 focus:ring-green-600 outline-none shadow-sm text-sm p-1">
                 <option value="">-- Nincs --</option>
-                @foreach($subcategories as $subcat)
+                @foreach($subcategories->where('subcategory_is_active',1) as $subcat)
                     <option value="{{ $subcat->subcategory_id }}"
                         {{ $transaction->subcategory_id == $subcat->subcategory_id ? 'selected' : '' }}>
                         {{ $subcat->subcategory_name }}
