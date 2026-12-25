@@ -327,13 +327,15 @@ class TransactionController extends Controller
         return redirect()->back()->with('success','Tranzakció törölve.');
     }
 
-    public function getSubcategories($categoryID) {
-        $subcategories = Subcategory::where('category_id', $categoryID)
-        ->where('subcategory_is_active',1)
-        ->get();
+    public function getSubcategories(Request $request, $categoryID) {
+        $query = Subcategory::where('category_id', $categoryID);
 
-        //Returning subcats belonging to a category in JSON
-        return response()->json($subcategories);
+        // Only exclude inactive subcategories when not explicitly requested
+        if (!$request->boolean('include_inactive')) {
+            $query->where('subcategory_is_active', 1);
+        }
+
+        return response()->json($query->get());
     }
 
     // Used for recalculating completion date of recurrings approved with a delay

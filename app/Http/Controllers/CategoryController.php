@@ -13,6 +13,7 @@ class CategoryController extends Controller
             'category_name' => 'required|string|max:255',
             'category_direction' => 'required|in:+,-,/',
             'category_description' => 'nullable|string|max:255',
+            'category_is_active' => 'required|boolean',
         ]);
 
         $validated['user_id'] = auth()->id();
@@ -45,6 +46,7 @@ class CategoryController extends Controller
             'category_name' => 'required|string|max:255',
             'category_direction' => 'required|in:+,-,/',
             'category_description' => 'nullable|string|max:255',
+            'category_is_active' => 'required|boolean',
         ]);
 
         $category->update($validated);

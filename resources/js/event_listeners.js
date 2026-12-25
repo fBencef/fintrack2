@@ -28,7 +28,7 @@ document.addEventListener('change', function (e) {
         subcategorySelect.innerHTML = '<option value="">Minden alkategória</option>';
 
         if (categoryId) {
-            fetch(`/api/categories/${categoryId}/subcategories`)
+            fetch(`/api/categories/${categoryId}/subcategories?include_inactive=1`)
                 .then(response => response.json())
                 .then(data => {
                     data.forEach(sub => {

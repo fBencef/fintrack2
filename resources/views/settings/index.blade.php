@@ -52,6 +52,21 @@
                                     @else
                                         <span class="mr-6"></span> @endif
                                     {{ $category->category_name }}
+                                    @if(!$category->category_is_active)
+                                        <span class="inline-flex items-center ml-2 text-gray-400"
+                                            title="Archivált kategória">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                class="w-4 h-4"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke="currentColor"
+                                                stroke-width="1.8">
+                                                <path stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    d="M3 4h18v4H3z M5 8v12h14V8 M9 12h6"/>
+                                            </svg>
+                                        </span>
+                                    @endif
                                 </td>
                                 <td class="p-3">
                                     @if($category->category_direction == '-')
@@ -89,6 +104,21 @@
                                     style="display: none;">
                                     <td class="p-2 pl-12 text-sm text-gray-700 italic">
                                         <span class="text-gray-400">└─</span> {{ $sub->subcategory_name }}
+                                        @if(!$sub->subcategory_is_active)
+                                            <span class="inline-flex items-center ml-2 text-gray-400"
+                                                title="Archivált alkategória">
+                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                    class="w-4 h-4"
+                                                    fill="none"
+                                                    viewBox="0 0 24 24"
+                                                    stroke="currentColor"
+                                                    stroke-width="1.8">
+                                                    <path stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        d="M3 4h18v4H3z M5 8v12h14V8 M9 12h6"/>
+                                                </svg>
+                                            </span>
+                                        @endif
                                     </td>
                                     <td class="p-2 text-xs text-gray-400 uppercase tracking-widest">Alkategória</td>
                                     <td class="p-2 text-sm text-gray-500">{{ $sub->subcategory_description ?? '-' }}</td>

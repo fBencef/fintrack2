@@ -23,6 +23,25 @@
         </div>
     </div>
 
+    <!-- Active Status -->
+    <div class="flex items-center justify-between border-t border-gray-200 pt-4">
+        <div>
+            <label for="edit_subcategory_is_active"
+                class="block text-sm font-bold text-gray-700">
+                Aktív
+            </label>
+        </div>
+        <div>
+            <input type="hidden" name="subcategory_is_active" value="0">
+            <input type="checkbox"
+                name="subcategory_is_active"
+                id="edit_subcategory_is_active"
+                value="1"
+                {{ $subcategory->subcategory_is_active ? 'checked' : '' }}
+                class="rounded border-gray-300 text-green-600 shadow-sm focus:ring-green-500">
+        </div>
+    </div>
+
     <!-- Buttons -->
     <div class="mt-8 flex justify-end gap-3">
         <button type="button" onclick="closeEditSubModal()" 

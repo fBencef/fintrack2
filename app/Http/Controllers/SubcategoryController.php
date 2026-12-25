@@ -12,6 +12,7 @@ class SubcategoryController extends Controller
             'subcategory_name' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,category_id',
             'subcategory_description' => 'nullable|string|max:255',
+            'subcategory_is_active' => 'required|boolean',
         ]);
 
         $validated['user_id'] = auth()->id();
@@ -43,6 +44,7 @@ class SubcategoryController extends Controller
         $validated = $request->validate([
             'subcategory_name' => 'required|string|max:255',
             'subcategory_description' => 'nullable|string|max:255',
+            'subcategory_is_active' => 'required|boolean',
         ]);
 
         $subcategory->update($validated);
